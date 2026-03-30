@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: intelligentaudi-project
+  datasource:
+    url: jdbc:mysql://localhost:3306/intelligentaudi?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  security:
+    user:
+      name: admin
+      password: 123456
+  web:
+    resources:
+      static-locations: classpath:/static/,file:./frontend/dist/
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    timeout: 2s
+  cache:
+    type: redis
+    redis:
+      time-to-live: 10m
+      cache-null-values: false
+      use-key-prefix: true
+      key-prefix: "intelligentaudi:"
+
+server:
+  port: 8080
+
+rag:
+  python:
+    base-url: http://127.0.0.1:18081
+    connect-timeout-ms: 3000
+    read-timeout-ms: 60000
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.intelligentaudi.project
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+logging:
+  level:
+    com.intelligentaudi.project: debug
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+  packages-to-scan: com.intelligentaudi.project
+  paths-to-match: /**
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn

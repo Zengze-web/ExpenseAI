@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="intelligentaudi-rag" />
+        <module name="intelligentaudi-common" />
+        <module name="intelligentaudi-system" />
+        <module name="intelligentaudi-expense" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="intelligentaudi_project" target="1.8" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="intelligentaudi-common" options="-parameters -Xlint:unchecked -Xlint:deprecation" />
+      <module name="intelligentaudi-expense" options="-parameters -Xlint:unchecked -Xlint:deprecation" />
+      <module name="intelligentaudi-project" options="" />
+      <module name="intelligentaudi-rag" options="-parameters -Xlint:unchecked -Xlint:deprecation" />
+      <module name="intelligentaudi-system" options="-parameters -Xlint:unchecked -Xlint:deprecation" />
+      <module name="intelligentaudi_project" options="-parameters -Xlint:unchecked -Xlint:deprecation" />
+    </option>
+  </component>
+</project>
